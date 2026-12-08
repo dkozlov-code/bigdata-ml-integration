@@ -1,0 +1,7 @@
+project: nyc_taxi_demand
+provider: local
+registry: registry.db
+online_store:
+  type: sqlite
+  path: online.db
+entity_key_serialization_version: 3

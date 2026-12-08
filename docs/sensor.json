@@ -1,0 +1,370 @@
+{
+  "rows": 7267,
+  "missing_hours": 621,
+  "mase_scale": 0.7227960595633617,
+  "strategies": {
+    "direct": {
+      "thresholds": {
+        "critical": 76.77,
+        "p_star": 0.038461538461538464,
+        "cusum": 3,
+        "persistence": 2,
+        "cooldown_hours": 168
+      },
+      "calibration": {
+        "lead_hours": 3.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alarms": 0,
+        "false_per_day": 0.0,
+        "missed": 0,
+        "alarm_log": [
+          {
+            "timestamp": "2013-12-14T21:00:00",
+            "within_tolerance": true,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2013-12-21T21:00:00",
+            "within_tolerance": true,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2013-12-28T21:00:00",
+            "within_tolerance": true,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          }
+        ],
+        "cost": 0
+      },
+      "test": {
+        "lead_hours": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "false_alarms": 6,
+        "false_per_day": 0.040632054176072234,
+        "missed": 1,
+        "alarm_log": [
+          {
+            "timestamp": "2014-01-01T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-01-08T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-01-15T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-01-22T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-02-24T19:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-05-22T11:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          }
+        ],
+        "cost": 6200
+      },
+      "forecast": {
+        "mae_by_h": [
+          0.9102307190418881,
+          1.090305245200317,
+          1.2517746512641008,
+          1.437187500993409,
+          1.6163108976840674,
+          1.7552071264023956,
+          1.8084409812924112,
+          1.8743500271810032,
+          1.9576146416713156,
+          1.9548729062995942,
+          1.962715841113454,
+          1.9738426328832122
+        ],
+        "mase_by_h": [
+          1.2593188728667877,
+          1.5084548826386328,
+          1.7318504088418705,
+          1.988372075328701,
+          2.236192182149519,
+          2.428357353611902,
+          2.502007249990936,
+          2.5931934774427114,
+          2.7083914138296534,
+          2.7045981787456417,
+          2.7154490054900453,
+          2.730843101269261
+        ],
+        "pinball_by_quantile": {
+          "0.90": [
+            0.24550675258443602,
+            0.2707688787394463,
+            0.30283356178846343,
+            0.34181184039137796,
+            0.3678350285223501,
+            0.3923435288270647,
+            0.40829986062402496,
+            0.40688190127829593,
+            0.4107413221960923,
+            0.40405910637864073,
+            0.40765580346866903,
+            0.40264181653631287
+          ],
+          "0.95": [
+            0.1664034595315702,
+            0.1756887027680612,
+            0.19417905732621313,
+            0.2121002556693322,
+            0.22565460388638692,
+            0.23390352542211665,
+            0.24477015144334072,
+            0.2422907704685088,
+            0.2511089051210507,
+            0.24687408974224317,
+            0.24785504525391372,
+            0.24692525595331188
+          ]
+        },
+        "n_by_h": [
+          3321,
+          3316,
+          3312,
+          3308,
+          3304,
+          3300,
+          3296,
+          3292,
+          3288,
+          3284,
+          3280,
+          3276
+        ]
+      }
+    },
+    "recursive": {
+      "thresholds": {
+        "critical": 76.77,
+        "p_star": 0.038461538461538464,
+        "cusum": 3,
+        "persistence": 2,
+        "cooldown_hours": 168
+      },
+      "calibration": {
+        "lead_hours": 3.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alarms": 0,
+        "false_per_day": 0.0,
+        "missed": 0,
+        "alarm_log": [
+          {
+            "timestamp": "2013-12-14T21:00:00",
+            "within_tolerance": true,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2013-12-21T21:00:00",
+            "within_tolerance": true,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2013-12-28T21:00:00",
+            "within_tolerance": true,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          }
+        ],
+        "cost": 0
+      },
+      "test": {
+        "lead_hours": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "false_alarms": 5,
+        "false_per_day": 0.033860045146726865,
+        "missed": 1,
+        "alarm_log": [
+          {
+            "timestamp": "2014-01-01T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-01-08T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-01-15T01:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-01-22T15:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          },
+          {
+            "timestamp": "2014-02-24T19:00:00",
+            "within_tolerance": false,
+            "actions_simulated": [
+              "notify",
+              "shed_load",
+              "controlled_shutdown"
+            ]
+          }
+        ],
+        "cost": 6000
+      },
+      "forecast": {
+        "mae_by_h": [
+          0.9102307190418881,
+          1.057649048281375,
+          1.2038124566617259,
+          1.3382615794822108,
+          1.4646941163262543,
+          1.5738837697410484,
+          1.6654593409251786,
+          1.7387257469156985,
+          1.8013013040886658,
+          1.84836862937151,
+          1.889417763348648,
+          1.9084694448528552
+        ],
+        "mase_by_h": [
+          1.2593188728667877,
+          1.463274507777888,
+          1.6654939394508381,
+          1.8515064682154596,
+          2.0264279210529597,
+          2.1774935667079114,
+          2.3041898456547703,
+          2.405555099409446,
+          2.492129391486756,
+          2.5572477947487737,
+          2.61403993332509,
+          2.640398241802472
+        ],
+        "pinball_by_quantile": {
+          "0.90": [
+            0.19699023654209272,
+            0.23762292262214435,
+            0.2853261086043666,
+            0.32996538119048957,
+            0.3672705052998659,
+            0.3967698154476547,
+            0.4218478254111807,
+            0.4410802467252254,
+            0.4521422462602674,
+            0.46011670707282365,
+            0.46327391057852313,
+            0.4616876476711376
+          ],
+          "0.95": [
+            0.11728401925796837,
+            0.14382124423017534,
+            0.17682412123950203,
+            0.21046142752353958,
+            0.23829672386840473,
+            0.25808769397127845,
+            0.2793119876363454,
+            0.2902459290999205,
+            0.2986191684660064,
+            0.30518610196218243,
+            0.3072060245189191,
+            0.30312062440336246
+          ]
+        },
+        "n_by_h": [
+          3321,
+          3316,
+          3312,
+          3308,
+          3304,
+          3300,
+          3296,
+          3292,
+          3288,
+          3284,
+          3280,
+          3276
+        ]
+      }
+    }
+  }
+}

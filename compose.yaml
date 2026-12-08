@@ -1,0 +1,95 @@
+name: ml-production-lab4
+
+x-image: &image
+  image: ml-production-lab4:local
+  build: .
+
+x-lab-env: &lab-env
+  LAB_RUNTIME: /runtime
+  MLFLOW_TRACKING_URI: http://mlflow:5000
+
+services:
+  mlflow:
+    <<: *image
+    command: ["sh", "mlflow/server.sh"]
+    environment:
+      MLFLOW_PORT: ${MLFLOW_PORT:-5000}
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - tracking:/tracking
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  pipeline:
+    <<: *image
+    command: ["python", "-m", "training.pipeline", "--schedule"]
+    environment:
+      <<: *lab-env
+      TAXI_HOURLY: ${TAXI_HOURLY:-data/sample/hourly.csv.gz}
+      TAXI_DATASET: ${TAXI_DATASET:-demo}
+      LAB_LIVE: ${LAB_LIVE:-0}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    volumes:
+      - runtime:/runtime
+      - ./data:/input:ro
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib; assert pathlib.Path('/runtime/serve.json').is_file()"]
+      interval: 3s
+      timeout: 2s
+      retries: 60
+
+  feast:
+    <<: *image
+    working_dir: /runtime/feast
+    environment:
+      PYTHONPATH: /app
+    command: ["feast", "ui", "--host", "0.0.0.0", "--port", "8888"]
+    ports:
+      - "127.0.0.1:${FEAST_PORT:-8888}:8888"
+    volumes:
+      - runtime:/runtime
+    depends_on:
+      pipeline:
+        condition: service_healthy
+
+  api:
+    <<: *image
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *lab-env
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - runtime:/runtime
+    depends_on:
+      pipeline:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  verify:
+    <<: *image
+    command: ["python", "-m", "scripts.verify"]
+    environment:
+      <<: *lab-env
+      API_URL: http://api:8000
+      TAXI_HOURLY: ${TAXI_HOURLY:-data/sample/hourly.csv.gz}
+    volumes:
+      - runtime:/runtime
+      - ./data:/input:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  runtime:
+  tracking:
